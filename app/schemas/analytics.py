@@ -27,7 +27,7 @@ class AnalyticsOut(EsquemaDeSaida):
     concluidas_na_janela:int = Field(description="Soma de `concluidasPorDia`")
     concluidas_por_dia: list[ConcluidasNoDia]
     pendentes_por_prioridade: dict[PrioridadeTarefa, int]
-    tempo_medio_por_dia_da_semana: dict[str, int] = Field(
+    tempo_medio_conclusao_dias: float | None = Field(
         description="Média de dias entre criar e concluir; `null` se nada foi concluído0"
     )
     concluidas_por_dia_da_semana: dict[str, int] = Field(

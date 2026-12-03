@@ -52,3 +52,4 @@ class UsuarioServico:
         if self._tokens is None:
             raise RuntimeError("UsuarioServico foi montado sem emissor de tokens.")
         return self._tokens
+    

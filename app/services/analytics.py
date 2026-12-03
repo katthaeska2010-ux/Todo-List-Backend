@@ -62,24 +62,24 @@ class AnalyticsServico:
             {
                 "status": [t.status.value for t in tarefas],
                 "prioridade": [t.prioridade for t in tarefas],
-                "prazo":[t.prazo for t in tarefas],
+                "prazo": [t.prazo for t in tarefas],
                 "criado_em": [t.criado_em for t in tarefas],
                 "concluido_em": [t.concluido_em for t in tarefas],
             }
         )
         for coluna in ("criado_em", "concluido_em"):
-            tabela["concluido_em"] = pd.to_datetime(
+            tabela[coluna] = pd.to_datetime(tabela[coluna], utc=True).dt.tz_convert(
                 fuso_do_servidor
             )
         # Só o DIA da conclusão (sem hora), para agrupar por dia.
-        tabela["dia_conclusão"] = tabela["concluido_em"].dt.date
+        tabela["dia_conclusao"] = tabela["concluido_em"].dt.date
         return tabela
     # ----------------------------------------------------------------- as métricas que o front já usa
     @staticmethod
     def _concluidas_por_dia(concluidas: pd.DataFrame, dias: int, hoje: date) -> list[dict]:
         """Quantas tarefas foram concluidas em cada um dos últimos `dias` dias."""
         janela = [hoje - timedelta(days=n) for n in range(dias - 1, -1,  -1)]
-        contagem = concluidas["dia_conclusão"].value_counts().reindex(janela, fill_value=0)
+        contagem = concluidas["dia_conclusao"].value_counts().reindex(janela, fill_value=0)
         return [{"dia": dia, "quantidade": int(qtd)} for dia, qtd in contagem.items()]
     @staticmethod
     def _pendentes_por_prioridade(pendentes: pd.DataFrame) -> dict[PrioridadeTarefa, int]:
@@ -94,7 +94,7 @@ class AnalyticsServico:
         if concluidas.empty:
             return None
         duracao = concluidas["concluido_em"] - concluidas["criado_em"]
-        return round(float((duracao.dt.total_seconds() / 864000).mean()), 1)
+        return round(float((duracao.dt.total_seconds() / 86400).mean()), 1)
     @staticmethod
     def _por_dia_da_semana(concluidas: pd.DataFrame) -> dict[str, int]:
         """Em que dias da semana as tarefas são concluídas (todo o histórico)"""
