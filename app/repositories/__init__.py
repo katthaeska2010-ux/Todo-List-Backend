@@ -10,6 +10,7 @@ banco. Quem precisa de dados pede a um repositório.
 
 from app.repositories.base import RepositorioBase
 from app.repositories.tarefa import FiltroDeTarefas, PaginaDeTarefas, TarefaRepositorio
+from app.repositories.token_redefinicao import TokenRedefinicaoRepositorio
 from app.repositories.usuarios import UsuarioRepositorio
 
 __all__ =[
@@ -17,5 +18,6 @@ __all__ =[
     "PaginaDeTarefas",
     "RepositorioBase",
     "TarefaRepositorio",
+    "TokenRedefinicaoRepositorio",
     "UsuarioRepositorio",
 ]
